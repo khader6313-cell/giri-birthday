@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff75a8">
+<title>Happy Birthday, Giri Nandhini! 🎂</title>
+<style>
+:root{--pink:#ff72a7;--purple:#9b7bff;--yellow:#ffe27a;--ink:#543d67}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#f1eaff 48%,#e8fbff);overflow-x:hidden}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.confetti span{position:absolute;top:-12vh;width:9px;height:16px;border-radius:3px;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(125vh) rotate(720deg)}}
+.wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+.card{width:min(720px,100%);padding:clamp(24px,6vw,52px);text-align:center;background:#ffffffdf;border:2px solid #fff;border-radius:32px;box-shadow:0 20px 70px #9874b52b;backdrop-filter:blur(8px)}
+.pill{display:inline-block;background:#ffe4f0;color:#bd4d83;padding:8px 16px;border-radius:99px;font-weight:700;font-size:.9rem}
+h1{font-size:clamp(2.3rem,8vw,4.5rem);line-height:1.05;margin:18px 0 12px;color:#e65f9a}
+.sub{font-size:1.12rem;margin:0 auto 24px;max-width:480px}
+.cake{font-size:clamp(5rem,18vw,8rem);margin:12px 0;filter:drop-shadow(0 8px 8px #e99ab455);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(2deg)}}
+button{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(100deg,#ff75a8,#9c7bff);color:white;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px #c17cb744}
+button:focus-visible{outline:3px solid #543d67;outline-offset:4px}
+.letter{display:none;text-align:left;margin:28px auto 0;max-width:570px;background:#fff8fc;border:1px solid #ffd5e7;border-radius:22px;padding:clamp(20px,5vw,32px);line-height:1.8;white-space:pre-line;font-size:1rem}
+.letter.show{display:block;animation:appear .6s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.signature{font-weight:800;color:#e65f9a}
+.footer{margin-top:26px;font-size:.85rem;color:#8a7898}
+.float{position:fixed;font-size:clamp(1.4rem,4vw,2.4rem);animation:drift 7s ease-in-out infinite;z-index:0;opacity:.7}
+@keyframes drift{50%{transform:translateY(-22px) rotate(12deg)}}
+</style>
+</head>
+<body>
+<div class="confetti" aria-hidden="true" id="confetti"></div>
+<div class="float" style="left:5%;top:18%">🎈</div><div class="float" style="right:7%;top:24%;animation-delay:1s">🌸</div>
+<div class="float" style="left:8%;bottom:12%;animation-delay:2s">✨</div><div class="float" style="right:8%;bottom:13%;animation-delay:.5s">💖</div>
+<main class="wrap">
+<section class="card">
+<span class="pill">A little celebration made just for you</span>
+<h1>Happy Birthday,<br>Giri Nandhini!</h1>
+<p class="sub">To a truly special best friend — today is all about celebrating YOU! 💗</p>
+<div class="cake" aria-label="Birthday cake">🎂</div>
+<p>May your day sparkle with happiness, laughter and lovely surprises!</p>
+<button id="open" type="button">Open your birthday surprise 💌</button>
+<article class="letter" id="letter">
+<strong>Dear Giri Nandhini,</strong>
+
+Happy Birthday to someone truly special!🎂
+
+You are Super Loyal, My Rock, Always There, and I'm so grateful to have you in my life.
+
+You bring so much warmth and sweetness into my life. Every moment with you is precious.
+
+On your special day, I wish you all the happiness, love, and joy that you deserve. May this year bring you countless beautiful moments and wonderful memories.
+
+Here's to celebrating you today and always!🎉
+
+<span class="signature">With love and best wishes,<br>Your Special Someone💝</span>
+</article>
+<div class="footer">Made with lots of birthday cheer 🎀</div>
+</section>
+</main>
+<script>
+const colors=['#ff83b4','#9c85ff','#ffd96e','#75d8ce','#ff9a76'];
+const holder=document.getElementById('confetti');
+for(let i=0;i<42;i++){const s=document.createElement('span');s.style.left=Math.random()*100+'%';s.style.background=colors[i%colors.length];s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';s.style.transform='rotate('+Math.random()*180+'deg)';holder.appendChild(s)}
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('letter').classList.add('show');document.getElementById('open').textContent='Your special message is open 💖';document.getElementById('open').disabled=true;});
+</script>
+</body>
+</html>
